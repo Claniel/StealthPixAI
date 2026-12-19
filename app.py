@@ -1,5 +1,7 @@
 """Streamlit user interface for StealthPixAI."""
 
+from io import BytesIO
+
 import streamlit as st
 from PIL import Image, UnidentifiedImageError
 
@@ -25,7 +27,7 @@ with tab_hide:
 
     if carrier:
         try:
-            image = Image.open(carrier)
+            image = Image.open(BytesIO(carrier.getvalue()))
             capacity = max_message_bytes(image)
             st.caption(f"Approximate maximum message size: {capacity:,} UTF-8 bytes")
             if st.button("Encrypt and hide", type="primary"):
@@ -57,7 +59,7 @@ with tab_reveal:
             st.error("Enter the password.")
         else:
             try:
-                hidden_image = Image.open(hidden_file)
+                hidden_image = Image.open(BytesIO(hidden_file.getvalue()))
                 recovered = decode_message(hidden_image, reveal_password)
                 st.success("Message decrypted successfully.")
                 st.text_area("Recovered message", recovered, height=180)
