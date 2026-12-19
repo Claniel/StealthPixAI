@@ -88,3 +88,33 @@ def test_exact_capacity_round_trip():
     message = "x" * capacity
     encoded = encode_message(image, message, "test-password")
     assert decode_message(Image.open(BytesIO(encoded)), "test-password") == message
+
+
+def test_detect_payload_reports_embedded_size():
+    from stealthpixai import detect_payload
+    from stealthpixai.steganography import HEADER_SIZE, TAG_SIZE
+
+    assert detect_payload(carrier()) is None
+    encoded = encode_message(carrier(), "abc", "test-password")
+    assert detect_payload(Image.open(BytesIO(encoded))) == HEADER_SIZE + 3 + TAG_SIZE
+
+
+def test_only_payload_lsbs_change():
+    original = Image.new("RGB", (64, 64), (201, 100, 51))
+    encoded = Image.open(BytesIO(encode_message(original, "lsb", "test-password")))
+    before = original.tobytes()
+    after = encoded.convert("RGB").tobytes()
+    assert all(abs(a - b) <= 1 for a, b in zip(before, after))
+    payload_bits = (36 + 3 + 16) * 8
+    assert before[payload_bits:] == after[payload_bits:]
+
+
+def test_large_image_round_trip_is_fast():
+    import time
+
+    image = Image.new("RGB", (1200, 1200), (12, 34, 56))
+    message = "z" * 200_000
+    started = time.perf_counter()
+    encoded = encode_message(image, message, "test-password")
+    assert decode_message(Image.open(BytesIO(encoded)), "test-password") == message
+    assert time.perf_counter() - started < 10
