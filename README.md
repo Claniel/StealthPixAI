@@ -34,7 +34,7 @@ python -m venv .venv
 Activate the environment (Windows: `.venv\\Scripts\\activate`; macOS/Linux: `source .venv/bin/activate`), then:
 
 ```bash
-pip install -r requirements.txt
+pip install -e .
 streamlit run app.py
 ```
 
