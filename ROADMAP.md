@@ -10,7 +10,8 @@ The roadmap is a living list of priorities, not a promise of release dates. Comm
 - [x] Fast bit packing without per-bit Python loops
 - [x] Image size limit against oversized uploads
 - [ ] Expand property-based and malformed-file tests
-- [ ] Publish tagged releases and installation packages
+- [x] Publish tagged releases
+- [ ] Installation packages on PyPI
 
 ## User experience
 - [x] Modern web app with a top menu and terminal theme
@@ -18,6 +19,7 @@ The roadmap is a living list of priorities, not a promise of release dates. Comm
 - [x] Live capacity and password-strength meters
 - [x] Mobile layout and reduced-motion support
 - [x] Scanner with bit-plane view and `stealthpixai scan`
+- [x] Online demo that runs fully in the browser (stlite / Pyodide)
 - [ ] Optional file payload support with strict size limits
 - [ ] Keyboard-only accessibility review
 

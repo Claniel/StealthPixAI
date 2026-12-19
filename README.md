@@ -11,9 +11,13 @@
 
 **StealthPixAI** encrypts text with a password and embeds the encrypted bytes into a PNG image using least-significant-bit (LSB) steganography. It comes with a terminal-style web app, a command-line tool, and a small Python library.
 
-</div>
+[![Try it in your browser](https://img.shields.io/badge/%3E_try_it-in_your_browser-00ff9c?style=for-the-badge&labelColor=040806)](https://claniel.github.io/StealthPixAI/)
 
-![StealthPixAI home screen](docs/screenshots/home.png)
+No install, no sign-up. The whole app runs **inside your browser tab** (Python compiled to WebAssembly), so your image, message and password never reach a server.
+
+<img src="docs/demo.gif" alt="Demo: a message is encrypted into a PNG, the PNG is downloaded, then decoded with the password" width="90%">
+
+</div>
 
 ## Features
 
@@ -58,7 +62,20 @@ streamlit run app.py
 
 Streamlit prints a local URL (usually `http://localhost:8501`). The package also installs a `stealthpixai` command for terminal workflows.
 
+### Browser-only build
+
+The online demo is the same app running on [stlite](https://github.com/whitphx/stlite) (Streamlit on Pyodide). Build it yourself with:
+
+```bash
+python scripts/build_site.py _site       # then serve _site/ with any static web server
+python -m http.server -d _site 8000      # for example
+```
+
 ## Web app
+
+Use the [online demo](https://claniel.github.io/StealthPixAI/) or run it yourself (see [Quick start](#quick-start)).
+
+![StealthPixAI home screen](docs/screenshots/home.png)
 
 The top menu has six sections:
 
@@ -150,10 +167,10 @@ GitHub Actions runs the test suite on every push and pull request.
 
 ```text
 StealthPixAI/
-├── .github/                 # CI workflow, issue and pull request templates
+├── .github/                 # tests, demo publishing, issue and pull request templates
 ├── .streamlit/config.toml   # theme and privacy-safe server settings
 ├── assets/                  # logo and icon (SVG)
-├── docs/screenshots/
+├── docs/                    # screenshots, demo GIF, social preview
 ├── src/stealthpixai/        # library and CLI
 │   ├── analysis.py          # scanner, bit-plane view, password strength
 │   ├── cli.py
@@ -166,6 +183,8 @@ StealthPixAI/
 │   ├── theme.py             # hacker theme and HTML blocks
 │   ├── nav.py
 │   └── state.py
+├── site/index.html          # page for the browser-only demo
+├── scripts/build_site.py    # builds the browser-only demo
 ├── tests/
 ├── app.py                   # streamlit run app.py
 ├── TERMS.md

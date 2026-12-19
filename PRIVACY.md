@@ -10,7 +10,7 @@ StealthPixAI is designed to collect nothing. This notice explains what happens t
 - Images, messages, and passwords are processed **in memory only**, for your current session.
 - StealthPixAI does not write your data to disk, to a database, or to logs.
 - StealthPixAI does not send your data to any third party, cloud service, or AI service.
-- The interface loads no external fonts, scripts, or trackers.
+- When you run it yourself, the interface loads no external fonts, scripts, or trackers. The online demo loads its Python runtime from a public CDN (see below).
 
 ## What is processed
 
@@ -30,6 +30,12 @@ The web interface uses one strictly necessary security cookie set by the Streaml
 ## Command-line tool and library
 
 The command-line tool and the Python library run entirely on your own device and send nothing over the network.
+
+## Online demo
+
+The online demo at `claniel.github.io/StealthPixAI` runs the whole app **inside your browser tab** with Pyodide (Python compiled to WebAssembly). Your images, messages, and passwords are processed in the tab and are never sent to any server.
+
+To start, the page downloads program files: the page itself from GitHub Pages, and the Python runtime and libraries from the jsDelivr CDN. Like any website, these services can see your IP address and browser type when they deliver the files, and may keep standard logs; their own privacy policies apply. The demo sets no cookies of its own. Closing the tab discards everything.
 
 ## Hosted copies
 
