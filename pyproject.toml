@@ -31,6 +31,9 @@ dependencies = [
   "streamlit>=1.32",
 ]
 
+[project.scripts]
+stealthpixai = "stealthpixai.cli:main"
+
 [project.optional-dependencies]
 dev = ["pytest>=8.0"]
 
