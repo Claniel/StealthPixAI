@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use StealthPixAI in research or teaching, please cite this project."
+type: software
+title: "StealthPixAI"
+authors:
+  - family-names: Claniel
+repository-code: "https://github.com/Claniel/StealthPixAI"
+license: MIT
