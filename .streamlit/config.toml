@@ -1,5 +1,25 @@
 [server]
 maxUploadSize = 20
+enableXsrfProtection = true
 
 [browser]
 gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+showErrorDetails = "none"
+
+[theme]
+base = "dark"
+primaryColor = "#00ff9c"
+backgroundColor = "#040806"
+secondaryBackgroundColor = "#0a140e"
+textColor = "#d6ffe8"
+linkColor = "#22e4ff"
+borderColor = "#17402a"
+showWidgetBorder = true
+baseRadius = "small"
+font = "monospace"
+headingFont = "monospace"
+codeFont = "monospace"
+codeBackgroundColor = "#06100a"
