@@ -42,3 +42,18 @@ def test_cli_rejects_empty_password(tmp_path, monkeypatch, capsys):
     )
     assert main() == 2
     assert "password must not be empty" in capsys.readouterr().err
+
+
+def test_cli_scan_reports_signature(tmp_path, monkeypatch, capsys):
+    clean = tmp_path / "clean.png"
+    hidden = tmp_path / "hidden.png"
+    Image.new("RGB", (128, 128), (9, 9, 9)).save(clean)
+    hidden.write_bytes(encode_message(Image.open(clean), "scan me", "pw"))
+
+    monkeypatch.setattr("sys.argv", ["stealthpixai", "scan", "--image", str(clean)])
+    assert main() == 3
+    assert "not found" in capsys.readouterr().out
+
+    monkeypatch.setattr("sys.argv", ["stealthpixai", "scan", "--image", str(hidden)])
+    assert main() == 0
+    assert "FOUND" in capsys.readouterr().out
