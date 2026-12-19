@@ -53,7 +53,7 @@ python -m pip install -e .
 streamlit run app.py
 ```
 
-Streamlit will print a local URL (usually `http://localhost:8501`) to open in your browser.
+Streamlit will print a local URL (usually `http://localhost:8501`) to open in your browser. The package also installs a `stealthpixai` command for terminal workflows.
 
 ## How to use
 
@@ -71,6 +71,28 @@ Streamlit will print a local URL (usually `http://localhost:8501`) to open in yo
 2. Upload the generated PNG.
 3. Enter the same password.
 4. Select **Extract message** to authenticate and reveal the text.
+
+## Command-line usage
+
+The CLI asks for the password interactively so it does not need to be written in shell history or passed as a visible command-line argument.
+
+Hide a UTF-8 text file inside a PNG:
+
+```bash
+stealthpixai hide --image carrier.png --message-file secret.txt --output hidden.png
+```
+
+Extract the message:
+
+```bash
+stealthpixai reveal --image hidden.png
+```
+
+To save the extracted text instead of printing it:
+
+```bash
+stealthpixai reveal --image hidden.png --output recovered.txt
+```
 
 ## Run the tests
 
