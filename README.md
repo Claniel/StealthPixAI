@@ -8,6 +8,7 @@
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Lawful use only](https://img.shields.io/badge/use-lawful%20only-ffc857.svg)](TERMS.md)
+[![Sponsor](https://img.shields.io/badge/Sponsor-%E2%9D%A4-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/Claniel)
 
 **StealthPixAI** encrypts text with a password and embeds the encrypted bytes into a PNG image using least-significant-bit (LSB) steganography. It comes with a terminal-style web app, a command-line tool, and a small Python library.
 
@@ -201,7 +202,7 @@ StealthPixAI/
 
 ## Contributing
 
-Bug reports, feature ideas, documentation improvements, and pull requests are welcome. If StealthPixAI is useful or fun to you, a ⭐ helps other people find it.
+Bug reports, feature ideas, documentation improvements, and pull requests are welcome. If StealthPixAI is useful or fun to you, a ⭐ helps other people find it, and you can support it on [GitHub Sponsors](https://github.com/sponsors/Claniel).
 
 - Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
 - Use the issue templates for bug reports and feature requests.
