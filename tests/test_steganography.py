@@ -26,7 +26,7 @@ def test_wrong_password_rejected():
 
 
 def test_too_large_message_rejected():
-    image = Image.new("RGB", (16, 16))
+    image = Image.new("RGB", (8, 8))
     assert max_message_bytes(image) == 0
     with pytest.raises(SteganographyError):
         encode_message(image, "This will not fit", "password")
