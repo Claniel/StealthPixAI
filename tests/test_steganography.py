@@ -35,3 +35,30 @@ def test_too_large_message_rejected():
 def test_missing_payload_rejected():
     with pytest.raises(SteganographyError):
         decode_message(carrier(), "password")
+
+
+def test_rgba_carrier_round_trip():
+    original = Image.new("RGBA", (256, 256), (30, 80, 120, 90))
+    encoded = encode_message(original, "alpha channel carrier", "test-password")
+    assert decode_message(Image.open(BytesIO(encoded)), "test-password") == "alpha channel carrier"
+
+
+def test_jpeg_carrier_is_rejected():
+    jpeg_buffer = BytesIO()
+    Image.new("RGB", (256, 256)).save(jpeg_buffer, format="JPEG")
+    jpeg_buffer.seek(0)
+    jpeg = Image.open(jpeg_buffer)
+    with pytest.raises(SteganographyError, match="JPEG"):
+        max_message_bytes(jpeg)
+
+
+def test_tampered_payload_is_rejected():
+    encoded = encode_message(carrier(), "integrity matters", "test-password")
+    image = Image.open(BytesIO(encoded)).convert("RGB")
+    pixels = bytearray(image.tobytes())
+    # Flip a payload bit after the 36-byte StealthPixAI header.
+    payload_start_bit = 36 * 8
+    pixels[payload_start_bit] ^= 1
+    damaged = Image.frombytes("RGB", image.size, bytes(pixels))
+    with pytest.raises(ValueError):
+        decode_message(damaged, "test-password")
