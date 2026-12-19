@@ -201,7 +201,7 @@ StealthPixAI/
 
 ## Contributing
 
-Bug reports, feature ideas, documentation improvements, and pull requests are welcome.
+Bug reports, feature ideas, documentation improvements, and pull requests are welcome. If StealthPixAI is useful or fun to you, a ⭐ helps other people find it.
 
 - Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
 - Use the issue templates for bug reports and feature requests.
