@@ -208,6 +208,10 @@ Bug reports, feature ideas, documentation improvements, and pull requests are we
 - Report security vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
 - See [ROADMAP.md](ROADMAP.md) for planned improvements.
 
+## Related projects
+
+- [PostSafe](https://github.com/Claniel/PostSafe): see what your photo gives away before you post it. Finds GPS data, addresses, street signs and faces, and blurs them, all on your device.
+
 ## License
 
 Released under the [MIT License](LICENSE). Use is subject to the [Terms of Use](TERMS.md).
