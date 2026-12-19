@@ -5,15 +5,39 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "stealthpixai"
 version = "0.1.0"
-description = "Password-encrypted text steganography for images"
+description = "Password-encrypted image steganography with a simple Streamlit interface"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { file = "LICENSE" }
 authors = [{ name = "Claniel" }]
-dependencies = ["Pillow>=10.0", "cryptography>=42.0", "streamlit>=1.32"]
+keywords = ["steganography", "image-steganography", "encryption", "aes-gcm", "privacy", "png", "streamlit"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Web Environment",
+  "Intended Audience :: End Users/Desktop",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Security :: Cryptography",
+  "Topic :: Multimedia :: Graphics",
+]
+dependencies = [
+  "Pillow>=10.0",
+  "cryptography>=42.0",
+  "streamlit>=1.32",
+]
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0"]
+
+[project.urls]
+Homepage = "https://github.com/Claniel/StealthPixAI"
+Repository = "https://github.com/Claniel/StealthPixAI"
+Issues = "https://github.com/Claniel/StealthPixAI/issues"
+Changelog = "https://github.com/Claniel/StealthPixAI/commits/main"
 
 [tool.setuptools]
 package-dir = {"" = "src"}
@@ -23,3 +47,4 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+addopts = "-ra"
