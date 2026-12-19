@@ -5,4 +5,5 @@ title: "StealthPixAI"
 authors:
   - family-names: Claniel
 repository-code: "https://github.com/Claniel/StealthPixAI"
+version: "0.2.0"
 license: MIT

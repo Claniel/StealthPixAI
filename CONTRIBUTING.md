@@ -10,6 +10,8 @@ Thanks for considering a contribution!
 - Add tests for edge cases and security-sensitive behavior.
 - Improve accessibility, packaging, and cross-platform support.
 
+Contributions must follow the [Terms of Use](TERMS.md): features whose main purpose is to break the law or hide wrongdoing will not be accepted.
+
 ## Before opening a pull request
 
 1. Search existing issues and pull requests.
@@ -28,9 +30,15 @@ pytest
 streamlit run app.py
 ```
 
+## Project layout
+
+- `src/stealthpixai/`: the library and the command-line tool. Keep it free of Streamlit imports.
+- `webapp/`: the Streamlit interface (`main.py` builds the menu, `views.py` holds the pages, `theme.py` the design).
+- `TERMS.md` and `PRIVACY.md` are shown inside the app. If you change what the app does with data, update `PRIVACY.md` in the same pull request.
+
 ## Security-sensitive changes
 
-Do not invent cryptography. Prefer well-reviewed primitives from the `cryptography` package. Never implement custom ciphers, weaken authentication, log plaintext or passwords, or describe LSB embedding as undetectable. Explain security trade-offs in the pull request.
+Do not invent cryptography. Prefer well-reviewed primitives from the `cryptography` package. Never implement custom ciphers, weaken authentication, log or store plaintext, passwords, or uploaded images, load external scripts, fonts, or trackers, or describe LSB embedding as undetectable. Explain security trade-offs in the pull request.
 
 ## Pull requests
 

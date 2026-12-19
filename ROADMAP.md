@@ -7,18 +7,25 @@ The roadmap is a living list of priorities, not a promise of release dates. Comm
 - [x] PNG LSB encoding and extraction
 - [x] Capacity checks and wrong-password handling
 - [x] Automated tests and continuous integration
+- [x] Fast bit packing without per-bit Python loops
+- [x] Image size limit against oversized uploads
 - [ ] Expand property-based and malformed-file tests
 - [ ] Publish tagged releases and installation packages
 
 ## User experience
-- [ ] Add screenshots and short usage walkthrough
-- [ ] Add drag-and-drop examples and clearer capacity guidance
-- [ ] Improve accessibility and mobile layout
-- [ ] Add optional file payload support with strict size limits
+- [x] Modern web app with a top menu and terminal theme
+- [x] Screenshots and usage walkthrough
+- [x] Live capacity and password-strength meters
+- [x] Mobile layout and reduced-motion support
+- [x] Scanner with bit-plane view and `stealthpixai scan`
+- [ ] Optional file payload support with strict size limits
+- [ ] Keyboard-only accessibility review
 
-## Research and transparency
+## Rules and transparency
+- [x] Terms of Use and Privacy Notice, accepted in the app before the tools unlock
+- [x] One-click session wipe
 - [ ] Document steganalysis trade-offs with reproducible examples
 - [ ] Benchmark payload capacity and performance across image sizes
-- [ ] Add independent security review before making stronger security claims
+- [ ] Independent security review before making stronger security claims
 
 Want to help? Open an issue or see [CONTRIBUTING.md](CONTRIBUTING.md).

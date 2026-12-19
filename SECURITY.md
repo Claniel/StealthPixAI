@@ -17,6 +17,6 @@ Please allow reasonable time for investigation and a fix before public disclosur
 
 ## Security scope and limitations
 
-StealthPixAI uses AES-256-GCM for authenticated encryption and scrypt for password-based key derivation. The LSB carrier technique is not designed to resist steganalysis. Do not rely on this project for anonymity, protection against a determined forensic analyst, or high-risk communications without an independent security review.
+StealthPixAI uses AES-256-GCM for authenticated encryption and scrypt for password-based key derivation. The LSB carrier technique is not designed to resist steganalysis, and the unencrypted `SPAI` marker shows that an image carries a payload. Do not rely on this project for anonymity, protection against a determined forensic analyst, or high-risk communications without an independent security review.
 
 Never send passwords, private keys, or sensitive payloads in bug reports.
